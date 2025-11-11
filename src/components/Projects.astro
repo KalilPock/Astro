@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+
+const projects = await getCollection('projects');
+---
+
+<section class="py-20">
+  <h2 class="text-3xl font-bold text-center mb-12">Projects</h2>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    {projects.map(project => (
+      <div class="bg-secondary rounded-lg p-6">
+        <h3 class="text-xl font-bold mb-2">{project.data.title}</h3>
+        <p class="text-light mb-4">{project.data.description}</p>
+        <div class="flex flex-wrap gap-2 mb-4">
+          {project.data.technologies.map(tech => (
+            <span class="bg-accent text-xs font-semibold px-2.5 py-1 rounded-full">{tech}</span>
+          ))}
+        </div>
+        <div class="flex gap-4">
+          {project.data.liveUrl && <a href={project.data.liveUrl} target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">Live Demo</a>}
+          {project.data.githubUrl && <a href={project.data.githubUrl} target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">GitHub</a>}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,28 @@
+---
+const teachingExperience = [
+  {
+    title: 'Introduction to Programming',
+    description: 'Teaching the fundamentals of programming to high school students in the technical program for the state of Paraná.'
+  },
+  {
+    title: 'Front-end Programming',
+    description: 'Covering HTML, CSS, JavaScript, and modern front-end frameworks for the technical high school program.'
+  },
+  {
+    title: 'Computer Science',
+    description: 'Exploring core concepts of computer science, including data structures and algorithms, with high school students.'
+  }
+];
+---
+
+<section class="py-20">
+  <h2 class="text-3xl font-bold text-center mb-12">Teaching Experience</h2>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    {teachingExperience.map(experience => (
+      <div class="bg-secondary rounded-lg p-6">
+        <h3 class="text-xl font-bold mb-2">{experience.title}</h3>
+        <p class="text-light">{experience.description}</p>
+      </div>
+    ))}
+  </div>
+</section>
