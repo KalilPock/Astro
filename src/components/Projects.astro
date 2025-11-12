@@ -1,7 +1,24 @@
 ---
-import { getCollection } from 'astro:content';
-
-const projects = await getCollection('projects');
+const projects = [
+  {
+    data: {
+      title: "Sample Project 1",
+      description: "This is a sample project to demonstrate the portfolio structure.",
+      technologies: ["Astro", "TailwindCSS", "TypeScript"],
+      liveUrl: "https://example.com",
+      githubUrl: "https://github.com/example/repo",
+    }
+  },
+    {
+    data: {
+      title: "Sample Project 2",
+      description: "This is another sample project to demonstrate the portfolio structure.",
+      technologies: ["React", "Node.js", "Express"],
+      liveUrl: "https://example.com",
+      githubUrl: "https://github.com/example/repo",
+    }
+  }
+];
 ---
 
 <section class="py-20">
