@@ -1,9 +1,18 @@
 ---
-import { getIndex } from "@lib/contentParser";
-import EntryLayout from "@components/home/EntryLayout.astro";
-import type { HomeEntry } from "@/types";
-
-const entry = (await getIndex("home")) as HomeEntry;
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Technologies from '../components/Technologies.astro';
+import Projects from '../components/Projects.astro';
+import TeachingExperience from '../components/TeachingExperience.astro';
 ---
 
-<EntryLayout entry={entry} />
+<BaseLayout>
+  <main class="container mx-auto px-4">
+    <header class="text-center py-20">
+      <h1 class="text-5xl font-bold mb-4">My Portfolio</h1>
+      <p class="text-xl text-light">Showcasing my skills and experience as a developer and teacher.</p>
+    </header>
+    <Technologies />
+    <Projects />
+    <TeachingExperience />
+  </main>
+</BaseLayout>
